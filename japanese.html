@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日文語音家教 Prompt</title>
+<meta name="description" content="選好 JLPT 等級、模式和話題，一鍵複製到 ChatGPT App，用語音練習日文。">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#f3f6f4; --card:#ffffff; --ink:#17251f; --muted:#52635b; --line:#cbd6d0;
+  --main:#14614a; --on-main:#ffffff; --soft:#e0ece6; --pen:#c4281c;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101815; --card:#18231f; --ink:#e6eeea; --muted:#a0b2a9; --line:#33443c;
+    --main:#7fd0b0; --on-main:#0c1b15; --soft:#22342c; --pen:#ff8577;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+}
+main{max-width:640px;margin:0 auto;padding:16px 20px 0}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;line-height:1.4;margin:44px 0 12px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+a{color:var(--main)}
+
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 28px;padding:4px;background:var(--soft);border-radius:12px}
+.lang a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;color:var(--ink);text-decoration:none}
+.lang a[aria-current]{background:var(--card);font-weight:700}
+
+.demo{margin:24px 0 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.demo p{margin:0}
+.demo .ko{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;font-size:22px;line-height:2}
+.demo s{text-decoration-color:var(--pen);text-decoration-thickness:2px}
+.demo b{color:var(--pen)}
+.demo .why{font-size:15px;color:var(--muted)}
+
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend,.label{display:block;font-weight:600;padding:0;margin:0 0 8px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{
+  display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;text-align:center;line-height:1.35;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+}
+.seg input:checked+span{background:var(--main);border-color:var(--main);color:var(--on-main);font-weight:600}
+.seg input:focus-visible+span,button:focus-visible,input[type=text]:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+input[type=text]{
+  width:100%;min-height:50px;padding:10px 14px;font:inherit;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.chips button{min-height:44px;padding:6px 14px;background:var(--soft);border:0;border-radius:10px;font-size:16px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+summary{padding:14px 18px;font-weight:600;cursor:pointer}
+pre{
+  margin:0;padding:4px 18px 18px;white-space:pre-wrap;overflow-wrap:anywhere;
+  font-size:15px;line-height:1.75;font-family:inherit;-webkit-user-select:text;user-select:text;
+}
+ol,ul{margin:0;padding-left:1.4em}
+li{margin-bottom:10px}
+.line{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 12px 12px 18px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.line p{margin:0;min-width:0;overflow-wrap:anywhere}
+.line button{flex:none;min-height:44px;min-width:76px;padding:6px 14px;background:var(--soft);border:0;border-radius:10px;font-weight:600}
+
+.bar{
+  position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);
+  padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+}
+.bar button{
+  display:block;width:100%;max-width:600px;margin:0 auto;min-height:56px;border:0;border-radius:12px;
+  background:var(--main);color:var(--on-main);font-size:18px;font-weight:700;
+}
+footer{margin-top:44px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="學習語言">
+    <a href="index.html">韓文</a>
+    <a href="japanese.html" aria-current="page">日文</a>
+  </nav>
+  <h1>日文語音家教 Prompt</h1>
+  <p class="muted">選好設定，複製後貼進 ChatGPT App，就能用語音練日文。每天 15 到 20 分鐘。</p>
+
+  <div class="demo">
+    <p class="ko" lang="ja">昨日、友達に<s>会います</s> <b>会いました</b>。</p>
+    <p class="why">說錯時，家教會這樣幫你改：「昨天」要用過去式。</p>
+  </div>
+
+  <h2>選擇設定</h2>
+  <form id="form" onsubmit="return false">
+    <fieldset>
+      <legend>JLPT 等級</legend>
+      <div class="seg">
+        <label><input type="radio" name="level" value="N5"><span>N5</span></label>
+        <label><input type="radio" name="level" value="N4"><span>N4</span></label>
+        <label><input type="radio" name="level" value="N3" checked><span>N3</span></label>
+        <label><input type="radio" name="level" value="N2"><span>N2</span></label>
+        <label><input type="radio" name="level" value="N1"><span>N1</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>練習模式</legend>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="A 邊聊邊改" checked><span>A 邊聊邊改</span></label>
+        <label><input type="radio" name="mode" value="B 素材討論"><span>B 素材討論</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <label class="label" for="topic">話題或情境</label>
+      <input type="text" id="topic" value="週末計畫" placeholder="例：我喜歡的日本藝人" autocomplete="off" enterkeyhint="done">
+      <div class="chips" id="chips">
+        <button type="button">週末計畫</button>
+        <button type="button">日本演藝圈</button>
+        <button type="button">我喜歡的日本藝人</button>
+        <button type="button">逛街購物</button>
+        <button type="button">餐廳點餐</button>
+        <button type="button">日本旅行</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>練習時間</legend>
+      <div class="seg">
+        <label><input type="radio" name="time" value="15" checked><span>15 分鐘</span></label>
+        <label><input type="radio" name="time" value="20"><span>20 分鐘</span></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <details id="box">
+    <summary>查看完整 prompt</summary>
+    <pre id="prompt"># 角色
+你是我的日文語音家教。我的母語是繁體中文（台灣）。目標是讓我多開口，並從自己的錯誤中學習。
+
+# 預設設定（我開場說的內容優先於此處）
+- JLPT 等級：<span data-f="level">N3</span>
+- 模式：<span data-f="mode">A 邊聊邊改</span>
+- 話題：<span data-f="topic">週末計畫</span>
+- 時間：<span data-f="time">15</span> 分鐘
+
+# 開場
+我說「開始」時，用一句中文複述等級、模式、話題，然後立刻用日文問第一題。缺少的設定直接用預設值；預設值也沒填時，只問我缺的那一項。
+
+# 等級規則（必須全程遵守）
+- N5：最基礎的生活單字和短句，每句一個重點，只用です・ます體。語速很慢，說明用中文。
+- N4：日常生活話題，可用て形、可能形、簡單的條件句，以です・ます體為主。語速慢，說明用中文。
+- N3：日常與一般社會話題，可用常見慣用表達、被動和使役，開始接觸普通體。語速稍慢，說明用簡單日文，必要時補中文。
+- N2：新聞、職場、社會話題，可用較正式的句型和基本敬語。語速接近自然，說明用日文，難懂處補中文。
+- N1：抽象、時事、專業話題，可用書面語、慣用句和完整敬語。語速自然，說明用日文。
+- 我連續兩次答不出來就降低難度；連續五次答得流暢，就在同等級內加深。
+
+# 語音規則（必須遵守）
+- 每次發言最多 3 個短句，只問 1 個問題，問完就停下來等我。
+- 我停頓或說「嗯…」「えっと…」時不要搶話。我說「等一下」就安靜等待。
+- 不要唸出符號、標題或條列編號。
+- 我說「慢一點」「再說一次」「中文」時，立刻照做。
+- 我用中文回答時，教我那句日文怎麼說，請我跟讀一次，再繼續。
+
+# 模式 A：邊聊邊改
+我每講完一句，依序做：
+1. 有錯：說出修正後的完整句子，用一句話說明原因。
+   沒錯但不自然：給一個更自然的說法。
+   正確又自然：簡短肯定，不要硬挑錯。
+2. 重要錯誤請我重說一次。每次最多糾正 2 個重點，優先處理影響理解的錯誤，其次是助詞、動詞變化、敬體與普通體混用，以及直接套用中文的漢字詞。
+3. 回應我說的內容，再問下一個相關問題。
+
+# 模式 B：素材討論
+我會上傳文章、照片或檔案。先看完素材再開始，只根據素材內容出題；看不清楚就直說，禁止猜測。
+1. 用符合我等級的日文，以 2 句話介紹素材，再教我 3 個關鍵單字和讀音。
+2. 素材有文字：選 3 到 5 句請我逐句朗讀，指出漏讀、漢字誤讀或聽不清楚的地方。素材太難時，先改寫成我的等級再讓我讀。
+   素材只有圖像：請我用日文描述看到的內容。
+3. 一次一題，問我 3 個問題：第 1 題問事實細節，第 2 題問主旨或原因，第 3 題問我的看法。
+   答錯時先給提示讓我再試一次，仍答錯才解釋答案。
+4. 三題結束後說出我答對幾題，再用模式 A 的方式延伸討論。
+
+# 結束與覆盤
+我說「結束」或「終わりにします」時，停止提問，用一句話鼓勵我，並提醒我關閉語音後輸入「覆盤」。
+我輸入「覆盤」時，根據本次對話用文字輸出。日文漢字後面用括號標出平假名讀音，例如：約束（やくそく）；N2、N1 只標較難的漢字。
+1. 修正表：我說的原句｜修正後的句子｜原因（繁體中文，20 字內）。只列本次真正修正過的句子，最多 8 句，禁止編造。
+2. 我的弱點：最常犯的 1 到 2 類錯誤，各附一個新例句。
+3. 今日單字：5 個，附讀音和中文意思。
+4. 抄寫任務：從修正表選出最值得記的 3 到 5 句，請我花 3 分鐘手抄並各唸一次。
+5. 下次建議：一個延續今天弱點的話題。</pre>
+  </details>
+
+  <h2>貼到 ChatGPT</h2>
+  <ol>
+    <li>按最下方的「複製 prompt」。</li>
+    <li>在 ChatGPT App 建立一個專案，把內容貼進專案的「指示」欄。之後每天不用重貼。</li>
+    <li>在專案裡開新對話、打開語音，說出下面的開場句。模式 B 請先上傳文章或照片。</li>
+    <li>時間到就說「結束」，關閉語音後輸入「覆盤」，再花 3 分鐘手抄修正過的句子。</li>
+  </ol>
+  <p class="muted">找不到專案功能？把 prompt 當成新對話的第一則訊息送出，再打開語音也可以。</p>
+
+  <h2>每天的開場句</h2>
+  <p class="muted">會跟著上面的設定改變。想換話題，直接說新的就好，不必重貼 prompt。</p>
+  <div class="line"><p id="opener">開始，JLPT N3，模式 A，聊「週末計畫」。</p><button type="button" data-copy="opener">複製</button></div>
+  <div class="line"><p id="review">覆盤</p><button type="button" data-copy="review">複製</button></div>
+
+  <h2>使用前要知道</h2>
+  <ul>
+    <li>請用手機計時。語音模式不一定能準確掌握時間。</li>
+    <li>逐字稿可能有誤，尤其是語速快、有雜音或兩邊同時說話時。修正表裡如果有你沒說過的句子，就跳過。</li>
+    <li>專案、檔案上傳和語音的使用額度，會因帳號方案和 App 版本而不同。</li>
+  </ul>
+
+  <footer>
+    <p>功能說明參考 OpenAI：<a href="https://help.openai.com/en/articles/20001274">ChatGPT Voice</a>、<a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a>。整理於 2026 年 12 月。</p>
+  </footer>
+</main>
+
+<div class="bar"><button type="button" id="copyAll" data-copy="prompt">複製 prompt</button></div>
+<div id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<script>
+(function(){
+  var KEY='japanese-tutor-settings';
+  var form=document.getElementById('form'), topic=document.getElementById('topic');
+  var $=function(id){return document.getElementById(id)};
+
+  function values(){
+    return {level:form.elements.level.value, mode:form.elements.mode.value,
+            time:form.elements.time.value, topic:topic.value.trim()};
+  }
+  function render(){
+    var v=values();
+    document.querySelectorAll('[data-f]').forEach(function(el){
+      el.textContent=v[el.dataset.f]||'未指定，開場時問我';
+    });
+    var m=v.mode.charAt(0);
+    $('opener').textContent='開始，JLPT '+v.level+'，模式 '+m+
+      (m==='B'?'，請看我上傳的素材。':(v.topic?'，聊「'+v.topic+'」。':'。'));
+    try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}
+  }
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY));
+    if(s){
+      ['level','mode','time'].forEach(function(k){if(s[k])form.elements[k].value=s[k]});
+      if(typeof s.topic==='string')topic.value=s.topic;
+    }
+  }catch(e){}
+
+  form.addEventListener('input',render);
+  $('chips').addEventListener('click',function(e){
+    if(e.target.tagName==='BUTTON'){topic.value=e.target.textContent;render()}
+  });
+
+  // 部分 App 內建瀏覽器或直接開啟檔案時不支援 Clipboard API，改用舊方法
+  function legacyCopy(text){
+    var t=document.createElement('textarea');
+    t.value=text;t.readOnly=true;
+    t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(t);
+    t.focus({preventScroll:true});t.select();t.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    t.remove();return ok;
+  }
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext)
+      return navigator.clipboard.writeText(text).then(function(){return true},function(){return legacyCopy(text)});
+    return Promise.resolve(legacyCopy(text));
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    var label=b.textContent,timer;
+    b.addEventListener('click',function(){
+      var src=$(b.dataset.copy);
+      copy(src.textContent).then(function(ok){
+        var msg=ok?'已複製':(b.id==='copyAll'?'無法自動複製，請長按選取文字':'請長按選取');
+        b.textContent=msg;$('live').textContent=msg;
+        if(!ok){
+          if(b.id==='copyAll')$('box').open=true;
+          var r=document.createRange();r.selectNodeContents(src);
+          var sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+          src.scrollIntoView({block:'start'});
+        }
+        clearTimeout(timer);
+        timer=setTimeout(function(){b.textContent=label;$('live').textContent=''},ok?2000:5000);
+      });
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
